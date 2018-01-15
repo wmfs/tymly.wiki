@@ -6,8 +6,8 @@ _An open source low-code platform - that's built for collaboration_
 
 
 
-Tymly is managed as monorepo using [Lerna](https://lernajs.io/) to install and managed 
-the various package dependencies.  While it's perfectly possible to develop quite happily using 
+Tymly is a monorepo using [Lerna](https://lernajs.io/) to install and manage
+the various package dependencies.  While it's perfectly possible to happily develop using 
 only ```npm``` and ```lerna```, the scope of these tools is limited to node package management 
 (the clue is in the name!).  Consequently, to ease our build and deployment automation, we layer
 another tool, in our case [Gradle](https://gradle.org/), over the top of them.
@@ -36,7 +36,7 @@ variable to point to your server and the Gradle build will use it instead.
 
 
 Each testable package, plugin, or blueprint has a test task created for it, so it's possible to
-a subset of the tests through Gradle should you so wish.  For example, 
+run a subset of the tests using Gradle should you so wish.  For example, 
 ```bash
 $ ./gradlew testStatebox testHl-pg-client 
 ```
