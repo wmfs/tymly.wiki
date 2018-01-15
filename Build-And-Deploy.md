@@ -1,0 +1,54 @@
+![Tymly Logo](https://github.com/wmfs/tymly/blob/master/packages/tymly-doc-generator/hugo-site/content/images/tymly-logo.png)
+
+_An open source low-code platform - that's built for collaboration_
+
+[![Build Status](https://travis-ci.org/wmfs/tymly.svg?branch=master)](https://travis-ci.org/wmfs/tymly) [![JavaScript Style Guide](https://img.shields.io/badge/code_style-standard-brightgreen.svg)](https://standardjs.com) [![lerna](https://img.shields.io/badge/maintained%20with-lerna-cc00ff.svg)](https://lernajs.io/) [![license](https://img.shields.io/github/license/mashape/apistatus.svg)](https://github.com/wmfs/tymly/blob/master/LICENSE) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/wmfs/tymly/blob/master/CONTRIBUTING.md) [![Gitter](https://badges.gitter.im/wmfs/tymly.svg)](https://gitter.im/wmfs/tymly?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=body_badge) [![Greenkeeper badge](https://badges.greenkeeper.io/wmfs/tymly.svg)](https://greenkeeper.io/)
+
+
+
+Tymly is managed as monorepo using [Lerna](https://lernajs.io/) to install and managed 
+the various package dependencies.  While it's perfectly possible to develop quite happily using 
+only ```npm``` and ```lerna```, the scope of these tools is limited to node package management 
+(the clue is in the name!).  Consequently, to ease our build and deployment automation, we layer
+another tool, in our case [Gradle](https://gradle.org/), over the top of them.
+
+## Build and Test
+
+```bash
+$ ./gradlew test
+```
+
+Running the __test__ target runs the tests for every package, plugin, and blueprint in the
+Tymly monorepo.  On the face of it, this may not sound hugely different from ```lerna run test```,
+but the gradle build is doing a little more work for us.
+
+The test target performs the following steps
+* npm install
+* lerna bootstrap
+* start a local PostGres server
+* run all the tests
+* shutdown PostGres
+
+Gradle can automatically download, unpack, and cache PostGres so that it can start it 
+afresh for each test run.  At the end of the test run, the database is discarded.  If you 
+don't want to use the embedded PostGres server, set the PG_CONNECTION_STRING environment 
+variable to point to your server and the Gradle build will use it instead.
+
+
+Each testable package, plugin, or blueprint has a test task created for it, so it's possible to
+a subset of the tests through Gradle should you so wish.  For example, 
+```bash
+$ ./gradlew testStatebox testHl-pg-client 
+```
+would only run the Statebox and Hl-pg-client tests, but would still perform ```lerna bootstrap``` and
+start Postgres for the test run.  To see a list of all available test targets, run 
+```bash
+$ ./gradlew tasks
+```
+
+For ease of integration with Jenkins and similar CI tools, use the __ci_test__ target which captures 
+the test results to xUnit compatible XML files in the ```build/test``` directory.
+
+## Bundling and Deployment
+
+## Release
