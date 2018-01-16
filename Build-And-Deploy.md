@@ -4,13 +4,14 @@ _An open source low-code platform - that's built for collaboration_
 
 [![Build Status](https://travis-ci.org/wmfs/tymly.svg?branch=master)](https://travis-ci.org/wmfs/tymly) [![JavaScript Style Guide](https://img.shields.io/badge/code_style-standard-brightgreen.svg)](https://standardjs.com) [![lerna](https://img.shields.io/badge/maintained%20with-lerna-cc00ff.svg)](https://lernajs.io/) [![license](https://img.shields.io/github/license/mashape/apistatus.svg)](https://github.com/wmfs/tymly/blob/master/LICENSE) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/wmfs/tymly/blob/master/CONTRIBUTING.md) [![Gitter](https://badges.gitter.im/wmfs/tymly.svg)](https://gitter.im/wmfs/tymly?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=body_badge) [![Greenkeeper badge](https://badges.greenkeeper.io/wmfs/tymly.svg)](https://greenkeeper.io/)
 
-
-
 Tymly is a monorepo using [Lerna](https://lernajs.io/) to install and manage
 the various package dependencies.  While it's perfectly possible to happily develop using 
 only ```npm``` and ```lerna```, the scope of these tools is limited to node package management 
 (the clue is in the name!).  Consequently, to ease our build and deployment automation, we layer
 another tool, in our case [Gradle](https://gradle.org/), over the top of them.
+
+### Very Brief Gradle Intro
+Gradle is an extensible build tool, written in Groovy and running on the Java Virtual Machine.  It is portable across platforms, so if you're on Windows where ever you see ```./gradlew``` in the notes below simply substitute ```gradlew```. Gradle bootstraps itself so there is nothing to manually install, beyond the JVM itself which you probably already have.
 
 ## Build and Test
 
@@ -32,7 +33,7 @@ The test target performs the following steps
 Gradle can automatically download, unpack, and cache PostGres so that it can start it 
 afresh for each test run.  At the end of the test run, the database is discarded.  If you 
 don't want to use the embedded PostGres server, set the PG_CONNECTION_STRING environment 
-variable to point to your server and the Gradle build will use it instead.
+variable to point to your PostGres server of choice and the Gradle build will use that instead.
 
 Each testable package is run separately, in its own Node process.
 
