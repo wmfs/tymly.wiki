@@ -34,9 +34,10 @@ afresh for each test run.  At the end of the test run, the database is discarded
 don't want to use the embedded PostGres server, set the PG_CONNECTION_STRING environment 
 variable to point to your server and the Gradle build will use it instead.
 
+Each testable package is run separately, in its own Node process.
 
 Each testable package, plugin, or blueprint has a test task created for it, so it's possible to
-run a subset of the tests using Gradle should you so wish.  For example, 
+run a subset of the tests should you so wish.  For example, 
 ```bash
 $ ./gradlew testStatebox testHl-pg-client 
 ```
