@@ -10,8 +10,13 @@ only ```npm``` and ```lerna```, the scope of these tools is limited to node pack
 (the clue is in the name!).  Consequently, to ease our build and deployment automation, we layer
 another tool, in our case [Gradle](https://gradle.org/), over the top of them.
 
+## Pre-requisites
+* Node
+* JVM
+* Docker Tools
+
 ### Very Brief Gradle Intro
-Gradle is an extensible build tool, written in Groovy and running on the Java Virtual Machine.  It is portable across platforms, so if you're on Windows where ever you see ```./gradlew``` in the notes below simply substitute ```gradlew```. Gradle bootstraps itself so there is nothing to manually install, beyond the JVM itself which you probably already have.
+Gradle is an extensible build tool, written in Groovy and running on the Java Virtual Machine.  It is portable across platforms.  If you're on Windows wherever you see ```./gradlew``` in the notes below simply substitute ```gradlew```. Gradle bootstraps itself so there is nothing to manually install, beyond the JVM itself which you probably already have.
 
 ## Build and Test
 
