@@ -51,11 +51,17 @@ For ease of integration with Jenkins and similar CI tools, use the __ci_test__ t
 the test results to xUnit compatible XML files in the ```build/test``` directory.
 
 ## Bundling and Deployment
+```
+$ ./gradlew bundle
+``` 
 
-The __bundle__ target packages a deployable Tymly tarball. It includes all the necessary npm packages, while excluding dev-dependencies and test code.  To deploy, it simply needs to be untarred.  The is no need to run ```npm install```, ```lerna bootstrap``` or anything else that will be pull random code from the Internet.  That's all ready done, so you're good to go. 
+The __bundle__ target packages a deployable Tymly tarball. It includes all the necessary npm packages, while excluding dev-dependencies and test code.  To deploy, it simply needs to be untarred.  The is no need to run ```npm install```, ```lerna bootstrap``` or anything else that will pull random code from the Internet.  That's already done, so you're good to go. 
 
-```./gradlew dockerBuild``` take the tarball created by __bundle__ and uses to build a runnable Docker image.  In fact it builds two images
+```
+$ ./gradlew dockerBuild
+``` 
+The __dockerBuild__ task takes the tarball created by __bundle__ and uses it to build a runnable Docker image.  In fact it builds two images
 * __tymly-core__ containing the Tymly server with a default configuration
 * __tymly__ which builds on Tymly server to with WMFS specific authentication configuration
 
-The __dockerPush__ target retags the __tymly-core__ and __tymly__ Docker images with the __wmfs__ organisation tag and pushes them to the Docker Hub. 
+The __dockerPush__ target retags the __tymly-core__ and __tymly__ Docker images with the __wmfs__ organisation tag and pushes them to the Docker Hub.  
