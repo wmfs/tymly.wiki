@@ -1,10 +1,10 @@
 __The core Tymly package ships with built-in [Role-Based Access Control (RBAC)](https://en.wikipedia.org/wiki/Role-based_access_control) (via the [core RBAC service](https://github.com/wmfs/tymly/tree/master/packages/tymly/lib/plugin/components/services/rbac)). Within Tymly, RBAC is used predominantly to limit user-access to state machines.__
 
-## Concepts
+# Concepts
 
 _Tymly uses standard RBAC concepts..._
 
-### Role
+## Role
 
 A `Role` is nothing more than a unique name (and other metadata such as label, description etc.) which zero-or-more related `Permissions` can be associated.
 
@@ -18,7 +18,7 @@ __Example Roles__
 
 Internally, Tymly persists roles via its usual storage service - as such, organizations are free to create/maintain their roles to best suit their circumstances...
 
-#### Template Roles
+### Template Roles
 
 That said, it's possible to bundle pre-canned roles within a blueprint. While designing a blueprint, it may become evident that there are natural/common roles that an organisation might like to adopt to sensibly structure access to its forms/state machines - this is where Template Roles are useful.
 
