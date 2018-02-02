@@ -2,7 +2,7 @@ __The core Tymly package ships with built-in [Role-Based Access Control (RBAC)](
 
 ## Concepts
 
-_Tymly uses RBAC standard concepts..._
+_Tymly uses standard RBAC concepts..._
 
 ### Role
 
