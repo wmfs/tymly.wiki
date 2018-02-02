@@ -30,7 +30,7 @@ That said, blueprints have the concept of `Template Roles`. When designing a blu
   blueprint.json
 ```
 
-Here we can see the `tymly-hr-blueprint` contains two template roles - the last two in the previous example. The term 'template' here meaning they are supplied as suggested roles that the organization might like to use/adapt etc.
+Here we can see the `tymly-hr-blueprint` contains two template roles - the last two rows in the previous table. The term 'template' here meaning they are supplied as suggested roles that the organization might like to use/adapt etc.
 
 To avoid name conflicts, Tymly will prefix a template role with the blueprint's namespace, and a `.`.... hence the role names `tymlyHr.manger` and `tymlyHr.teamLeader`.
 
