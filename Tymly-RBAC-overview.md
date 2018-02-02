@@ -1,4 +1,4 @@
-__The core Tymly package ships with built-in [Role-Based Access Control (RBAC)](https://en.wikipedia.org/wiki/Role-based_access_control) (via the [core RBAC service](https://github.com/wmfs/tymly/tree/master/packages/tymly/lib/plugin/components/services/rbac)). Within Tymly, RBAC is used  predominantly to limit user-access to state machines.__
+__The core Tymly package ships with built-in [Role-Based Access Control (RBAC)](https://en.wikipedia.org/wiki/Role-based_access_control) (via the [core RBAC service](https://github.com/wmfs/tymly/tree/master/packages/tymly/lib/plugin/components/services/rbac)). Within Tymly, RBAC is used predominantly to limit user-access to state machines.__
 
 ## Concepts
 
@@ -20,7 +20,7 @@ Internally, Tymly persists roles via its usual storage service - as such, organi
 
 #### Template Roles
 
-That said, blueprints have the concept of `Template Roles`. When designing a blueprint, it may well be evident that there are natural/common roles that will interact with various parts of a blueprint in some way - this is where Template Roles are useful.
+That said, it's possible to bundle pre-canned roles within a blueprint. While designing a blueprint, it may become evident that there are natural/common roles that an organisation might like to adopt to sensibly structure access to its forms/state machines - this is where Template Roles are useful.
 
 ``` bash
  /tymly-hr-blueprint
@@ -30,7 +30,8 @@ That said, blueprints have the concept of `Template Roles`. When designing a blu
   blueprint.json
 ```
 
-Here we can see the `tymly-hr-blueprint` contains two template roles - the last two rows in the previous table. The term 'template' here meaning they are supplied as suggested roles that the organization might like to use/adapt etc.
+Here we can see the `tymly-hr-blueprint` contains two template role files - relating to the last two rows in the previous table. 
 
-To avoid name conflicts, Tymly will prefix a template role with the blueprint's namespace, and a `.` character.... hence the role names `tymlyHr.manger` and `tymlyHr.teamLeader`.
+* To better avoid name conflicts, Tymly will prefix a template role with the blueprint's namespace, and a `.` character.... hence the role names `tymlyHr.manger` and `tymlyHr.teamLeader`.
+* Naming template roles like this allows multiple blueprints that share a namespace to supply common template roles.
 
