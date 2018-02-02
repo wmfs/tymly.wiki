@@ -6,7 +6,7 @@ _Tymly uses RBAC standard concepts..._
 
 ### Role
 
-A `Role` represents nothing more than a unique name (and other metadata such as label, description etc.) which zero-or-more related `Permissions` can be associated.
+A `Role` is nothing more than a unique name (and other metadata such as label, description etc.) which zero-or-more related `Permissions` can be associated.
 
 __Example Roles__
 
