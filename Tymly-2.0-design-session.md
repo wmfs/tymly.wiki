@@ -6,6 +6,7 @@ We had a Design Session __27/11/18__ about how to turn our current Tymly Applica
 
 __Participants:__
 
+* [exactlyaron](https://github.com/orgs/wmfs/people/exactlyaron)
 * [reecebrend](https://github.com/reecebrend)
 * [jukebox345](https://github.com/orgs/wmfs/people/Jukebox345)
 * [meenahoda](https://github.com/orgs/wmfs/people/meenahoda)
