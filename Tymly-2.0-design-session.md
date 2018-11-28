@@ -92,7 +92,7 @@ __To achieve this we have "templates". Because we've got this whole printing-pre
 * Except for a small part in a [video about Adaptive Cards 2.0](https://www.youtube.com/watch?v=GJkep8wToVA&t=55m56s) ideas, Adaptive cards doesn't explicitly define a templating syntax. So... `${cardTitle}` or something? See `data: {}` there?
 * We also need to extend the template idea to support __default values__.
 
-__In summary... `docs/cards` plus `templates` equals a UIs.
+__In summary... `docs/cards` plus `templates` equals a UIs.__
 
 ---
 
