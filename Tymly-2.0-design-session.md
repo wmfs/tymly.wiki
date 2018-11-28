@@ -141,5 +141,3 @@ __We're looking to use [IndexedDB](https://en.wikipedia.org/wiki/Indexed_Databas
 * interesting Apollo caching/offline packages, which might help a lot, so worth investigating.
 
 
-
-
