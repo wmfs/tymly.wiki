@@ -109,6 +109,14 @@ __We talked about how all these entities will glue together. Based on our experi
   * `admin`
     * Bit sketchy, but health-check, dashboard endpoints... pretty much "anything else".
 
+## Implementation approach
+
+We talked about how to get things moving in the short-term. We don't have the luxuary of wholesale `v2.0` development (i.e. both frontend and backend overhauls) at the moment, given our backlog.
+
+* __We decided to develop [tymly-graphql-plugin](https://github.com/wmfs/tymly-graphql-plugin) which will work like our current REST plugin, but expose the schemas as described above.__
+* It is then the responsibility of the plugin to enact the necessary state machines (e.g. search, remit etc.) to honour the contract the client is being built to expect.
+* In time, our roadmap could be refactored to include a more separated "card service" architecture... if this thing flies.
+
 # Tymly Frontend
 
 __And so the requirements of the Tymly App frontend distils down to the following (most of which have been proven in the various prototypes, so confidence is pretty high).__
