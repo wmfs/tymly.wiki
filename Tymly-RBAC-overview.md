@@ -8,7 +8,7 @@ Role-based access control (RBAC) is a method of regulating access based on the r
 
 ## Role
 
-A `Role` is nothing more than a unique name (and other metadata such as label, description etc.) which zero-or-more related `Permissions` can be associated.
+A `Role` is nothing more than a unique name (and other metadata such as label, description etc.) to which zero-or-more related `Permissions` can be associated.
 
 __Example Roles__
 
