@@ -22,7 +22,7 @@ Internally, Tymly persists roles via its usual storage service - as such, organi
 
 ### Template Roles
 
-That said, it's possible to bundle pre-canned roles within a blueprint. While designing a blueprint, it may become evident that there are natural/common roles that an organisation might like to adopt to sensibly structure access to its forms/state machines - this is where Template Roles are useful.
+That said, it's possible to bundle pre-canned roles within a blueprint. While designing a blueprint, it may become evident that there are natural/common roles that **any** organisation might like to adopt to sensibly structure access to its forms/state machines - this is where Template Roles are useful.
 
 For example if you look at the tests:
 
